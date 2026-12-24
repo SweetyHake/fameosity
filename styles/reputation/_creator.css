@@ -37,7 +37,7 @@
   padding: 0.625rem;
   border: 1px solid transparent;
   border-radius: var(--fame-radius-sm);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: border-color var(--fame-transition-fast), background var(--fame-transition-fast);
   background: var(--fame-color-surface);
 }
@@ -97,7 +97,7 @@
   padding: var(--fame-space-md) var(--fame-space-xl);
   border: none;
   border-radius: var(--fame-radius-md);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: filter var(--fame-transition-fast);
   background: var(--fame-accent);
   color: #ffffff;
@@ -205,7 +205,7 @@
   padding: var(--fame-space-md);
   border: 1px solid var(--fame-color-border);
   border-radius: var(--fame-radius-md);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: all var(--fame-transition-fast);
   font-size: 0.85rem;
   line-height: var(--fame-line-height);

@@ -1,11 +1,20 @@
 {
   "id": "fameosity",
   "title": "Fameosity",
-  "version": "14.3.2",
+  "version": "14.3.3",
   "compatibility": {
     "minimum": "13",
     "verified": "14",
     "maximum": "14"
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "lib-wrapper",
+        "type": "module",
+        "compatibility": {}
+      }
+    ]
   },
   "description": "<p>A comprehensive reputation, factions, and relations management module for Foundry VTT v13+.</p>",
   "authors": [
@@ -38,7 +47,7 @@
     }
   ],
   "esmodules": [
-    "scripts/index.js"
+    "dist/index.js"
   ],
   "styles": [
     {
@@ -47,6 +56,6 @@
   ],
   "url": "https://github.com/SweetyHake/fameosity",
   "manifest": "https://raw.githubusercontent.com/SweetyHake/fameosity/refs/heads/main/module.json",
-  "download": "https://github.com/SweetyHake/fameosity/releases/download/14.3.2/module.zip",
+  "download": "https://github.com/SweetyHake/fameosity/releases/download/14.3.3/module.zip",
   "flags": {}
 }

@@ -22,7 +22,7 @@
   border: none;
   border-right: 1px solid var(--fame-color-border);
   border-radius: 0;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -182,7 +182,7 @@
   padding: 0;
   border: 1px solid var(--fame-color-border);
   border-radius: var(--fame-radius-sm);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-tier-add {
@@ -244,7 +244,7 @@
   padding: 0;
   border: 1px solid var(--fame-color-border);
   border-radius: var(--fame-radius-sm);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-rank-mult {
@@ -258,7 +258,7 @@
   border: 1px dashed var(--fame-color-border);
   border-radius: var(--fame-radius-sm);
   color: var(--fame-color-text-secondary);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: all 0.15s ease;
 }
 
@@ -325,7 +325,7 @@
   padding: var(--fame-space-md);
   border: 1px solid var(--fame-color-border);
   border-radius: var(--fame-radius-md);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: all 0.15s ease;
 }
 
@@ -346,7 +346,7 @@
   display: flex;
   align-items: center;
   gap: var(--fame-space-md);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   line-height: var(--fame-line-height);
 }
 
@@ -372,7 +372,7 @@
   border: 1px solid var(--fame-color-error);
   border-radius: var(--fame-radius-md);
   color: var(--fame-color-error);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: all 0.15s ease;
 }
 
@@ -383,7 +383,7 @@
 
 .fame-rank-drag-handle {
   color: var(--fame-color-text-subtle);
-  cursor: grab;
+  cursor: var(--cursor-grab, grab);
   padding: 0 0.125rem;
   flex-shrink: 0;
   transition: color 0.1s ease;
@@ -394,7 +394,7 @@
 }
 
 .fame-detail-rank-row[draggable="true"]:active .fame-rank-drag-handle {
-  cursor: grabbing;
+  cursor: var(--cursor-grab-down, grabbing);
 }
 
 .fame-rank-item .fame-rank-multiplier {

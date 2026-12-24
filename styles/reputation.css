@@ -7,6 +7,7 @@
 @import url('./reputation/_settings.css');
 @import url('./reputation/_notifications.css');
 @import url('./reputation/_utilities.css');
+@import url('./reputation/_token-hud.css?v=3');
 @import url('./reputation/_picker.css');
 @import url('./reputation/_creator.css');
 @import url('./reputation/_split-layout.css');

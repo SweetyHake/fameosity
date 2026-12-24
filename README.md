@@ -69,15 +69,6 @@ A single window to manage everything: a navigator tree with locations, factions,
 - Socket-based sync for multiplayer
 ![Notifications](https://raw.githubusercontent.com/SweetyHake/fameosity/refs/heads/main/screenshots/notifications.webp)
 
-### Living Factions
-- Faction simulation layered on top of reputations: each faction gets an agenda (goal, strategy, resources, traits, clocks)
-- On every world-time tick factions act: recruit, invest, trade blows, scheme — and propose decisions for GM approval
-- Time comes from the built-in Foundry VTT calendar (or Seasons & Stars / Simple Calendar / manual)
-- **Living Map**: a world map plus maps bound to your Fameosity locations — squares or hexes (every Foundry grid type)
-- Location maps show the factions bound to that location; the world map holds territories and location pins
-- Map settings live in a dedicated map editor: grid, size, scene import, backdrop image
-- Every applied event is logged with old values and can be reverted
-
 ### And more
 - Keybindings to quickly increase/decrease the reputation of the selected token (Shift+1 / Shift+2 by default)
 - Public JavaScript API for macro and module authors:
@@ -85,6 +76,7 @@ A single window to manage everything: a navigator tree with locations, factions,
 ```js
 const api = game.modules.get('fameosity').api;
 await api.addTracked(actor);        // start tracking an actor
+await api.introduceToParty(actor.id); // introduce an NPC to the active party
 await api.setRep(npc, pc, 40);      // set a relation value
 await api.addFaction({ name: 'My Faction' });
 await api.openRelationsViewer();
@@ -94,3 +86,25 @@ await api.openRelationsViewer();
 - English
 - Russian
 - Spanish
+
+## Development
+
+The module source is TypeScript in [`src/`](src/), compiled to plain ES modules in `dist/` with `tsc` (strict mode, NodeNext resolution). Templates, styles, and languages stay in `templates/`, `styles/`, and `lang/`; Foundry loads `dist/index.js` as the single esmodule entry.
+
+A fresh clone needs a build step before the module runs:
+
+```sh
+npm install
+npm run build    # tsc -> dist/ (also: npm run watch / npm run check)
+```
+
+To verify the compiled import graph outside Foundry:
+
+```sh
+node scripts-dev/smoke-imports.mjs
+```
+
+### Packaging a release
+
+The release zip must contain the compiled `dist/` directory (not `src/` or `node_modules/`), together with `module.json`, `lang/`, `templates/`, `styles/`, and `screenshots/`.
+

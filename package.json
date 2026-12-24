@@ -1,0 +1,16 @@
+{
+  "name": "fameosity",
+  "version": "14.3.3",
+  "private": true,
+  "type": "module",
+  "description": "A comprehensive reputation, factions, and relations management module for Foundry VTT v13+.",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@league-of-foundry-developers/foundry-vtt-types": "beta",
+    "typescript": "^5.9.0"
+  }
+}

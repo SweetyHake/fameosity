@@ -4,7 +4,7 @@
       "reputationSettings": {
         "name": "Настройки репутации",
         "label": "Настроить",
-        "hint": "Настройка системы репутации",
+        "hint": "Уровни отношений и управление данными",
         "title": "Настройки репутации"
       },
       "tab-general": "Основные",
@@ -13,21 +13,33 @@
       "tab-data": "Данные",
       "enabled": {
         "name": "Включить систему репутации",
-        "hint": "Управляет работой всех функций модуля"
+        "hint": "Включает все функции модуля"
       },
       "tokenHud": {
         "name": "Панель в Token HUD",
-        "hint": "Показывать панель репутации внутри Token HUD."
+        "hint": "Показывать полоску отношений над токеном"
       },
       "displayMode": {
         "name": "Режим отображения",
-        "hint": "Как изменения репутации отображаются игрокам",
+        "hint": "Видят ли игроки числовые значения",
         "show": "Показывать значения",
         "hide": "Скрывать значения"
       },
       "dynamicDispositionColors": {
         "name": "Динамические цвета отношения",
-        "hint": "Заменяет стандартные цвета обводки токенов (disposition, кроме Secret) на цвет отношения NPC к выбранному токену. Если выбранного токена нет, используется отношение к активной группе игроков"
+        "hint": "Окрашивает обводку токенов по отношению к выбранному токену или группе (кроме скрытых)"
+      },
+      "acquaintedNameplate": {
+        "name": "Имя знакомых при наведении",
+        "hint": "Показывать имя токена при наведении игрокам, чьи персонажи или группа знакомы с этим NPC"
+      },
+      "customNameplate": {
+        "name": "Кастомное имя на токене",
+        "hint": "Подставлять кастомное имя персонажа из Fameosity в подпись токена на сцене"
+      },
+      "showstopperIntroAcquaint": {
+        "name": "Знакомство через Showstopper",
+        "hint": "Автоматически знакомить NPC с активной группой при запуске его представления (Introduction) в Showstopper"
       },
       "reputationMin": {
         "name": "Минимальная репутация"
@@ -37,15 +49,27 @@
       },
       "defaultActorMode": {
         "name": "Режим персонажей по умолчанию",
-        "hint": "Режим для новых отслеживаемых персонажей"
+        "hint": "Для новых отслеживаемых персонажей"
       },
       "defaultFactionMode": {
         "name": "Режим фракций по умолчанию",
-        "hint": "Режим для новых фракций"
+        "hint": "Для новых фракций"
       },
       "hybridBalance": {
         "name": "Баланс гибридного режима",
-        "hint": "Распределение веса между базовой репутацией и вычисляемым средним"
+        "hint": "Влияние авторасчёта относительно базы (%)"
+      },
+      "itemPilesDiscounts": {
+        "name": "Автоскидки Item Piles",
+        "hint": "Автоматически менять цены торговцев Item Piles по репутации"
+      },
+      "itemPilesMaxDiscount": {
+        "name": "Максимальная скидка (%)",
+        "hint": "Скидка при максимальной репутации у торговцев Item Piles"
+      },
+      "itemPilesMaxMarkup": {
+        "name": "Максимальная наценка (%)",
+        "hint": "Наценка при минимальной репутации у торговцев Item Piles"
       },
       "hybridBase": {
         "name": "Вес базы"
@@ -54,35 +78,36 @@
         "name": "Вес отношений"
       },
       "dragActorHint": "Перетащите персонажа сюда",
-      "dragActorHintFull": "Перетащите персонажей из боковой панели для добавления в отслеживание",
+      "dragActorHintFull": "Перетащите персонажей из боковой панели",
       "exportImport": {
-        "name": "Экспорт / Импорт",
-        "hint": "Резервное копирование или восстановление всех данных модуля, включая настройки, уровни, фракции, локации и отношения"
+        "name": "Экспорт и импорт",
+        "hint": "Резервная копия данных и настроек модуля"
       },
       "export": "Экспорт",
       "import": "Импорт",
-      "importSettings": "Импортировать настройки",
-      "importTiers": "Импортировать уровни отношений",
-      "importData": "Импортировать фракции, локации и отношения",
-      "exportSuccess": "Данные успешно экспортированы",
-      "exportError": "Ошибка экспорта данных",
-      "importSuccess": "Данные успешно импортированы",
-      "importError": "Ошибка импорта данных",
-      "importInvalid": "Неверный формат файла импорта",
+      "importSettings": "Импорт настроек",
+      "importTiers": "Импорт уровней отношений",
+      "importData": "Импорт фракций, локаций и отношений",
+      "exportSuccess": "Данные экспортированы",
+      "exportError": "Ошибка экспорта",
+      "importSuccess": "Данные импортированы",
+      "importError": "Ошибка импорта",
+      "importInvalid": "Неверный формат файла",
       "dangerZone": "Опасная зона",
       "resetAll": "Сбросить все данные",
-      "resetConfirmTitle": "Сброс всех данных",
-      "resetConfirmContent": "Вы уверены, что хотите сбросить ВСЕ данные модуля? Это удалит все фракции, локации, отношения и настройки. Это действие нельзя отменить!",
-      "resetSuccess": "Все данные сброшены"
+      "resetConfirmTitle": "Сброс данных",
+      "resetConfirmContent": "Удалить все фракции, локации, отношения и сбросить настройки? Отменить действие нельзя.",
+      "resetSuccess": "Все данные сброшены",
+      "save": "Сохранить"
     },
     "keybindings": {
       "increase": {
         "name": "Увеличить репутацию",
-        "hint": "Увеличить репутацию выбранного токена"
+        "hint": "+1 к отношению выбранного токена"
       },
       "decrease": {
         "name": "Уменьшить репутацию",
-        "hint": "Уменьшить репутацию выбранного токена"
+        "hint": "−1 к отношению выбранного токена"
       }
     },
     "tiers": {
@@ -111,75 +136,75 @@
       "tab-locations": "Локации",
       "tab-factions": "Фракции",
       "tab-actors": "Персонажи",
-      "tab-character-hint": "Просмотр отношений выбранного персонажа",
-      "tab-locations-hint": "Управление локациями и статусом розыска",
-      "tab-factions-hint": "Управление фракциями и их членами",
-      "tab-actors-hint": "Управление отслеживаемыми NPC",
+      "tab-character-hint": "Отношения выбранного персонажа",
+      "tab-locations-hint": "Локации и розыск",
+      "tab-factions-hint": "Фракции и участники",
+      "tab-actors-hint": "Отслеживаемые NPC",
       "no-locations": "Нет локаций",
       "no-factions": "Нет фракций",
-      "no-actors": "Нет отслеживаемых персонажей",
-      "no-members": "Нет членов",
-      "no-players": "Нет игровых персонажей",
+      "no-actors": "Нет персонажей",
+      "no-members": "Нет участников",
+      "no-players": "Нет персонажей игроков",
       "no-relations": "Нет отношений",
       "tiers": "Уровни отношений",
       "addTier": "Добавить уровень",
       "newTier": "Новый уровень",
       "their-attitude": "Их отношение",
       "your-attitude": "Ваше отношение",
-      "to-players": "Отношения к игрокам",
-      "relations-to-actors": "Отношения к персонажам",
-      "to-factions": "Отношение к фракциям",
-      "to-other-factions": "Отношения к фракциям",
+      "to-players": "Отношение к игрокам",
+      "relations-to-actors": "Отношение к персонажам",
+      "to-factions": "Отношение к фракциям",
+      "to-other-factions": "Отношение к фракциям",
       "faction-attitude": "Отношение фракции",
-      "members-avg": "Члены (средн.)",
-      "faction-memberships": "Членство во фракциях",
-      "no-faction-memberships": "Не состоит ни в одной фракции",
+      "members-avg": "Участники (средн.)",
+      "faction-memberships": "Фракции",
+      "no-faction-memberships": "Не состоит во фракциях",
       "faction-member": "Член фракции"
     },
     "factions": {
       "add": "Добавить фракцию",
-      "add-hint": "Создать новую фракцию",
+      "add-hint": "Создать фракцию",
       "new-faction": "Новая фракция",
-      "bounties": "Награды за поимку"
+      "bounties": "Награды"
     },
     "locations": {
       "add": "Добавить локацию",
-      "add-hint": "Создать новую локацию",
+      "add-hint": "Создать локацию",
       "new-location": "Новая локация",
-      "wanted": "В розыске",
+      "wanted": "В розыске",
       "factions-here": "Фракции",
       "actors-here": "Персонажи",
       "controlled-by": "Под контролем",
-      "no-control": "Не указано"
+      "no-control": "Нет"
     },
     "ranks": {
       "title": "Ранги",
-      "members": "Члены",
+      "members": "Участники",
       "add": "Добавить ранг",
       "new-rank": "Новый ранг",
       "auto": "Авто"
     },
     "wanted": {
       "no-warrants": "Нет ордеров",
-      "no-bounties": "Награды не назначены",
+      "no-bounties": "Нет наград",
       "unknown": "Неизвестно",
-      "announced": "{name} теперь в розыске в {location}! {level}",
+      "announced": "{name} в розыске в {location}! {level}",
       "announce": "Объявить розыск"
     },
     "character": {
-      "wanted-summary": "В розыске",
+      "wanted-summary": "В розыске",
       "subtab-locations": "Локации",
       "subtab-factions": "Фракции",
       "subtab-actors": "Персонажи",
-      "subtab-locations-hint": "Просмотр локаций и статуса розыска",
-      "subtab-factions-hint": "Просмотр отношений с фракциями",
-      "subtab-actors-hint": "Просмотр отношений с NPC"
+      "subtab-locations-hint": "Локации и розыск",
+      "subtab-factions-hint": "Отношения с фракциями",
+      "subtab-actors-hint": "Отношения с NPC"
     },
     "info": {
       "title": "Информация",
       "tab-public": "Публичное",
-      "tab-gm": "Только для ГМ",
-      "no-info": "Информация недоступна"
+      "tab-gm": "Для ГМ",
+      "no-info": "Нет данных"
     },
     "picker": {
       "search": "Поиск…",
@@ -189,110 +214,124 @@
       "no-factions": "Нет доступных фракций"
     },
     "confirm": {
-      "delete-title": "Подтвердить удаление",
-      "delete-faction": "Вы уверены, что хотите удалить эту фракцию?",
-      "delete-location": "Вы уверены, что хотите удалить эту локацию?",
-      "delete-actor": "Вы уверены, что хотите убрать этого персонажа из отслеживания?",
-      "delete-member": "Вы уверены, что хотите удалить этого члена?",
-      "delete-rank": "Вы уверены, что хотите удалить этот ранг?",
-      "delete-wanted": "Вы уверены, что хотите удалить этот ордер?",
-      "remove-from-location": "Вы уверены, что хотите убрать это из локации?"
+      "delete-title": "Подтверждение",
+      "delete-faction": "Удалить фракцию?",
+      "delete-location": "Удалить локацию?",
+      "delete-actor": "Убрать персонажа из отслеживания?",
+      "delete-member": "Исключить участника из фракции?",
+      "delete-rank": "Удалить ранг?",
+      "delete-wanted": "Удалить ордер?",
+      "remove-from-location": "Убрать запись из локации?"
     },
     "remember": {
       "warn-no-token": "Токен не выбран",
-      "warn-no-party": "Активная группа не выбрана. Назначьте группу в настройках.",
-      "relation-improved": "Отношения {source} с {target} улучшились",
-      "relation-worsened": "Отношения {source} с {target} ухудшились"
+      "warn-no-party": "Не назначена активная группа",
+      "relation-improved": "Отношения {source} с {target} улучшились",
+      "relation-worsened": "Отношения {source} с {target} ухудшились",
+      "introduced": "{source} и {target} теперь знакомы"
     },
     "tooltips": {
-      "delete": "Удалить навсегда",
+      "delete": "Удалить",
       "hide": "Скрыть от игроков",
       "show": "Показать игрокам",
-      "unnest": "Отвязать от родителя: запись станет самостоятельной",
-      "add-to-tracking": "Следить за репутацией этого персонажа",
-      "toggle-hidden": "Показать/скрыть от игроков (скрытое видит только ГМ)",
-      "add-relation": "Добавить личное мнение",
-      "add-faction-relation": "Добавить мнение персонажа о фракции",
-      "add-faction-to-faction-relation": "Добавить отношение одной фракции к другой",
-      "add-member": "Включить персонажа в состав фракции",
-      "add-rank": "Добавить новый ранг",
-      "delete-rank": "Удалить этот ранг",
-      "remove-member": "Исключить из состава фракции (сам персонаж не удаляется)",
-      "toggle-member-hidden": "Показать/скрыть членство от игроков",
-      "remove-relation": "Удалить эту запись отношения",
-      "reset-ind-relation": "Убрать эту запись личного мнения",
-      "rank-multiplier": "Насколько сильно члены с этим рангом влияют на авторасчёт репутации фракции",
-      "reset-relation": "Убрать связь с активной группой (запись репутации будет удалена)",
-      "toggle-relation-hidden": "Показать/скрыть это отношение от игроков",
-      "increase-rep": "+1 к этому значению (Ctrl: +5)",
-      "decrease-rep": "−1 к этому значению (Ctrl: −5)",
-      "open-sheet": "Открыть лист персонажа",
-      "edit-description": "Редактировать описание",
+      "unnest": "Отвязать от родителя",
+      "add-to-tracking": "Добавить в отслеживание",
+      "toggle-hidden": "Скрыть / показать игрокам",
+      "add-relation": "Добавить отношение",
+      "add-faction-relation": "Добавить отношение к фракции",
+      "add-faction-to-faction-relation": "Добавить отношение к фракции",
+      "add-member": "Добавить участника",
+      "add-rank": "Добавить ранг",
+      "delete-rank": "Удалить ранг",
+      "remove-member": "Исключить из фракции",
+      "toggle-member-hidden": "Скрыть / показать членство",
+      "remove-relation": "Удалить отношение",
+      "reset-ind-relation": "Сбросить отношение",
+      "rank-multiplier": "Вес ранга в авторасчёте",
+      "reset-relation": "Сбросить репутацию",
+      "toggle-relation-hidden": "Скрыть / показать отношение",
+      "increase-rep": "+1 (Ctrl +5, Shift +10)",
+      "decrease-rep": "−1 (Ctrl −5, Shift −10)",
+      "open-sheet": "Открыть лист",
+      "edit-description": "Изменить описание",
       "add-child-location": "Добавить вложенную локацию",
       "add-child-faction": "Добавить дочернюю фракцию",
-      "set-controller": "Выбрать фракцию, контролирующую эту локацию",
-      "clear-controller": "Убрать контролирующую фракцию",
-      "add-faction-to-location": "Добавить существующую фракцию в эту локацию",
-      "add-actor-to-location": "Добавить существующего персонажа в эту локацию",
-      "remove-from-location": "Вынести из этой локации, не удаляя саму запись",
-      "toggle-location-item-hidden": "Показать/скрыть эту запись локации для игроков",
-      "create-location": "Создать новую локацию",
-      "create-faction": "Создать новую фракцию",
-      "create-actor": "Создать нового персонажа",
-      "mode-picker": "Режим расчёта: как обновляется это значение репутации",
-      "mode-manual": "Ручной: значение задаётся ползунком или кнопками +/− и само не меняется",
-      "mode-auto": "Авто: только для чтения. У NPC среднее его личных мнений о членах группы (кнопки +/− сдвигают их все сразу), у фракции среднее репутаций членов, взвешенное по рангам",
-      "mode-hybrid": "Гибрид: только для чтения. Ручное значение остаётся базой и сдвигается наполовину к автоматическому (не более ±25% шкалы)",
-      "hud-rep-dec": "Отношение к группе {party}: −1 (Ctrl: −5)",
-      "hud-rep-inc": "Отношение к группе {party}: +1 (Ctrl: +5)",
-      "hud-open-relations": "Открыть окно отношений",
-      "hud-personal-dec": "Личное мнение о {name}: −1 (Ctrl: −5)",
-      "hud-personal-inc": "Личное мнение о {name}: +1 (Ctrl: +5)",
-      "hud-personal-target": "Личное мнение о {name}"
+      "set-controller": "Выбрать фракцию",
+      "clear-controller": "Убрать контроль",
+      "add-faction-to-location": "Добавить фракцию",
+      "add-actor-to-location": "Добавить персонажа",
+      "remove-from-location": "Убрать из локации",
+      "toggle-location-item-hidden": "Скрыть / показать игрокам",
+      "create-location": "Создать локацию",
+      "create-faction": "Создать фракцию",
+      "create-actor": "Добавить персонажей",
+      "mode-picker": "Режим расчёта",
+      "mode-manual": "Задаётся вручную",
+      "mode-auto": "Среднее по участникам группы или фракции",
+      "mode-hybrid": "База со сдвигом к авторасчёту",
+      "hud-rep-dec": "−1 (Ctrl −5, Shift −10)",
+      "hud-rep-inc": "+1 (Ctrl +5, Shift +10)",
+      "hud-open-relations": "Открыть отношения",
+      "hud-personal-dec": "−1 (Ctrl −5, Shift −10)",
+      "hud-personal-inc": "+1 (Ctrl +5, Shift +10)",
+      "hud-acquaint-add": "Познакомить с группой",
+      "hud-acquaint-remove": "Отменить знакомство с группой",
+      "acquainted": "Знакомы с группой",
+      "introduce-party": "Познакомить с группой",
+      "unintroduce-party": "Отменить знакомство с группой",
+      "introduce-actor": "Познакомить",
+      "unintroduce-actor": "Отменить знакомство",
+      "source-personal": "{name}: {value} ({tier})",
+      "source-party": "{party}: {value} ({tier})",
+      "source-party-mode": "{party}: {value} ({tier} · {mode})",
+      "source-faction": "{faction}: {value} ({tier})",
+      "merchant-price-modifier": "Покупка {buy} · Продажа {sell}"
     },
     "errors": {
-      "saveFailed": "Не удалось сохранить данные репутации",
-      "cannotNest": "Невозможно вложить этот тип сущности в указанную цель"
+      "saveFailed": "Ошибка сохранения репутации",
+      "cannotNest": "Нельзя вложить в этот тип"
     },
     "context": {
       "select": "Выбрать",
       "open-sheet": "Открыть лист",
-      "duplicate": "Создать копию",
+      "duplicate": "Дублировать",
       "copy-suffix": "Копия",
-      "activate-party": "Активная группа",
-      "hide-all": "Скрыть все",
-      "show-all": "Показать все",
-      "hide-all-nested": "Скрыть все вложенные",
-      "show-all-nested": "Показать все вложенные",
-      "add-to-relations": "Добавить в отношения группы",
-      "add-child-location": "Добавить дочернюю локацию",
-      "add-child-faction": "Добавить дочернюю фракцию"
+      "activate-party": "Сделать активной",
+      "hide-all": "Скрыть всё",
+      "show-all": "Показать всё",
+      "hide-all-nested": "Скрыть вложенные",
+      "show-all-nested": "Показать вложенные",
+      "add-to-relations": "Познакомить с группой",
+      "remove-from-relations": "Отменить знакомство с группой",
+      "add-child-location": "Добавить вложенную локацию",
+      "add-child-faction": "Добавить дочернюю фракцию",
+      "set-parent": "Назначить родителя"
     },
     "party": {
       "default-name": "Группа приключенцев"
     },
     "ui": {
       "type": "Тип",
-      "description-placeholder": "Введите описание… Поддерживается @UUID и @Embed",
+      "description-placeholder": "Описание…",
       "player-characters": "Персонажи игроков",
       "active-characters": "Участники группы",
       "npcs": "Персонажи",
-      "select-entity-hint": "Выберите элемент из навигатора",
-      "relations-to-players": "Отношения к персонажам игроков",
-      "relations-to-characters": "Отношения к другим персонажам",
-      "no-active-party-gm": "Активная группа не назначена. Создайте группу и назначьте её активной, используя ПКМ в списке.",
-      "no-active-party-player": "Вы не состоите в активной группе.",
+      "select-entity-hint": "Выберите запись слева",
+      "relations-to-players": "Отношение к игрокам",
+      "relations-to-characters": "Отношение к персонажам",
+      "no-active-party-gm": "Активная группа не назначена",
+      "no-active-party-player": "Вы не состоите в активной группе",
       "personal-reputation": "Личная репутация",
       "active-party": "Активная группа",
-      "custom-type-name-placeholder": "Своё название типа…",
+      "custom-type-name-placeholder": "Свой тип…",
       "current-active-party": "Активная группа",
       "description": "Описание",
-      "edit-description": "Редактировать описание",
-      "no-description": "Описание отсутствует",
+      "edit-description": "Изменить описание",
+      "no-description": "Нет описания",
       "context-character": "Активный персонаж",
       "context-party": "Активная группа",
       "pick-character": "Сменить персонажа",
-      "pick-party": "Выбрать активную группу",
+      "pick-party": "Сменить группу",
       "no-character": "Не выбран",
       "no-party": "Не назначена",
       "create-group": "Создать группу"
@@ -301,17 +340,17 @@
       "title-location": "Создать локацию",
       "title-faction": "Создать фракцию",
       "title-actor": "Добавить персонажей",
-      "select-location-type": "Выберите тип локации",
-      "select-faction-type": "Выберите тип фракции",
+      "select-location-type": "Тип локации",
+      "select-faction-type": "Тип фракции",
       "name-label": "Название",
       "location-name-placeholder": "Название локации…",
       "faction-name-placeholder": "Название фракции…",
       "create-btn": "Создать",
       "actors-label": "Персонажи",
-      "drop-actors-hint": "Перетащите персонажей сюда или используйте кнопки ниже",
-      "add-player-characters": "Добавить персонажей игроков",
-      "add-important-npcs": "Добавить важных NPC",
-      "add-all-btn": "Добавить всех",
+      "drop-actors-hint": "Перетащите персонажей сюда",
+      "add-player-characters": "Персонажи игроков",
+      "add-important-npcs": "Важные NPC",
+      "add-all-btn": "Добавить",
       "location-types": {
         "continent": "Континент",
         "country": "Страна",

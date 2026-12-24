@@ -18,10 +18,12 @@
   @param memberRank      - rank object {name, color} or null
   @param showRemoveBtn   - boolean
   @param showResetBtn    - reset button (rotate-left) instead of the hard-remove one; same action, non-destructive semantics
+  @param showAcquaintBtn - boolean, show per-actor acquaintance toggle (GM only)
+  @param acquainted      - boolean, whether the two actors are acquainted
 --}}
-<div class="fame-detail-rel-row {{#if relHidden}}is-hidden{{/if}} {{#if targetHidden}}is-hidden{{/if}}">
+<div class="fame-detail-rel-row {{#if relHidden}}is-hidden{{/if}} {{#if targetHidden}}is-hidden{{/if}} {{#if (and showAcquaintBtn (not acquainted))}}is-unacquainted{{/if}}">
   <div class="fame-detail-rel-left">
-    <img class="fame-detail-rel-img" src="{{relImg}}">
+    <img class="fame-detail-rel-img" {{{thumbAttrs relImg}}}>
     <span class="fame-detail-rel-name clickable" data-action="selectEntity" data-entity-type="{{entityType}}" data-entity-id="{{entityId}}">{{relName}}</span>
     {{#if showMemberStar}}<i class="fa-solid fa-star fame-member-star"></i>{{/if}}
     {{#if targetHidden}}<i class="fa-solid fa-eye-slash fame-nav-badge hidden"></i>{{/if}}
@@ -50,11 +52,16 @@
         {{{tierBadge relTier true}}}
         {{> "relations/partials/rep-bar" barId=barId barType=relType barMode="manual" value=relValue tierColor=relTier.color canEdit=true compact=true}}
         {{#if @root.isGM}}
+          {{#if showAcquaintBtn}}
+            <button type="button" class="fame-icon-btn fame-acquaint-btn {{#if acquainted}}active{{/if}}" data-action="toggleAcquaintance" data-entity-id="{{sourceEntityId}}" data-target-id="{{targetEntityId}}" data-tooltip="{{#if acquainted}}{{localize (concat @root.moduleId '.tooltips.unintroduce-actor')}}{{else}}{{localize (concat @root.moduleId '.tooltips.introduce-actor')}}{{/if}}">
+              <i class="fa-solid fa-handshake"></i>
+            </button>
+          {{/if}}
           <button type="button" class="fame-icon-btn fame-hide-btn {{#if relHidden}}active{{/if}}" data-action="toggleRelationHidden" data-rel-type="{{relTypeKey}}" data-entity-id="{{sourceEntityId}}" data-target-id="{{targetEntityId}}" data-tooltip="{{localize (concat @root.moduleId '.tooltips.toggle-relation-hidden')}}">
             <i class="fa-solid fa-eye-slash"></i>
           </button>
           {{#if showResetBtn}}
-            <button type="button" class="fame-icon-btn" data-action="removeRelation" data-rel-type="{{relTypeKey}}" data-entity-id="{{sourceEntityId}}" data-target-id="{{targetEntityId}}" data-tooltip="{{localize (concat @root.moduleId '.tooltips.reset-ind-relation')}}">
+            <button type="button" class="fame-icon-btn" data-action="removeRelation" data-rel-type="{{relTypeKey}}" data-entity-id="{{sourceEntityId}}" data-target-id="{{targetEntityId}}" {{#if (and showAcquaintBtn (not acquainted))}}disabled{{/if}} data-tooltip="{{localize (concat @root.moduleId '.tooltips.reset-ind-relation')}}">
               <i class="fa-solid fa-rotate-left"></i>
             </button>
           {{else if showRemoveBtn}}

@@ -54,7 +54,7 @@
   align-items: center;
   gap: var(--fame-space-md);
   padding: var(--fame-space-md);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-entity-img {
@@ -73,7 +73,7 @@
 }
 
 .fame-entity-img.editable {
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-entity-img.editable:hover {
@@ -202,7 +202,7 @@
 }
 
 .fame-location-member.clickable {
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-location-member.clickable:hover {
@@ -244,7 +244,7 @@
   padding: 0;
   border: 1px solid var(--fame-color-border);
   border-radius: var(--fame-radius-sm);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: all 0.15s ease;
 }
 
@@ -275,7 +275,7 @@
   border-radius: var(--fame-radius-sm);
   background: transparent;
   color: var(--fame-color-text-emphatic);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   margin-top: var(--fame-space-xs);
   width: fit-content;
 }
@@ -301,7 +301,7 @@
   align-items: center;
   gap: var(--fame-space-sm);
   padding: var(--fame-space-sm) var(--fame-space-md);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: background 0.1s ease;
   border-radius: var(--fame-radius-md);
 }
@@ -587,11 +587,11 @@
 }
 
 .fame-entity-item[draggable="true"] {
-  cursor: grab;
+  cursor: var(--cursor-grab, grab);
 }
 
 .fame-entity-item[draggable="true"]:active {
-  cursor: grabbing;
+  cursor: var(--cursor-grab-down, grabbing);
 }
 
 .fame-entity-item.dragging {
@@ -723,7 +723,7 @@
   text-transform: inherit;
   letter-spacing: inherit;
   padding: 0;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   outline: none;
   appearance: none;
   -webkit-appearance: none;
@@ -775,7 +775,7 @@
 }
 
 .fame-detail-source-badge.clickable {
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: color 0.1s ease, border-color 0.1s ease;
 }
 

@@ -76,7 +76,7 @@ display: flex;
 align-items: center;
 gap: var(--fame-space-xs);
 padding: var(--fame-space-xs) var(--fame-space-xs);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 font-weight: 600;
 font-size: 0.7rem;
 text-transform: uppercase;
@@ -130,7 +130,7 @@ display: flex;
 align-items: center;
 gap: var(--fame-space-sm);
 padding: var(--fame-space-xs) var(--fame-space-sm) var(--fame-space-xs) var(--fame-space-xs);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 border-radius: var(--fame-radius-sm);
 margin: 0 0 2px;
 min-height: 32px;
@@ -202,6 +202,10 @@ color: var(--fame-color-gold);
 color: var(--fame-color-warning);
 }
 
+.fame-nav-badge.acquainted {
+color: var(--fame-accent);
+}
+
 .fame-nav-item-indent {
 width: 10px;
 flex-shrink: 0;
@@ -219,7 +223,7 @@ width: 10px;
 text-align: center;
 font-size: 0.55rem;
 color: var(--fame-color-text-subtle);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 flex-shrink: 0;
 transition: color 0.1s ease;
 }
@@ -246,7 +250,7 @@ gap: var(--fame-space-xs);
 padding: var(--fame-space-xs);
 border: 1px solid var(--fame-color-border);
 border-radius: var(--fame-radius-sm);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 font-size: 0.7rem;
 color: var(--fame-color-text-secondary);
 background: transparent;
@@ -318,7 +322,7 @@ transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
 .fame-detail-img.editable {
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-detail-img.editable:hover {
@@ -419,7 +423,7 @@ display: flex;
 align-items: center;
 gap: var(--fame-space-sm);
 padding: var(--fame-space-xs) 0;
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 font-weight: 600;
 font-size: var(--fame-font-size-sm);
 text-transform: uppercase;
@@ -480,7 +484,7 @@ width: 18px;
 height: 18px;
 border: 1px solid var(--fame-color-border);
 border-radius: var(--fame-radius-sm);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 color: var(--fame-color-text-secondary);
 background: transparent;
 padding: 0;
@@ -522,6 +526,17 @@ background: var(--fame-color-surface-hover);
 
 .fame-detail-rel-row.is-hidden {
 opacity: 0.45;
+}
+
+.fame-detail-rel-row.is-unacquainted .fame-tier-badge,
+.fame-detail-rel-row.is-unacquainted .fame-bar-container {
+opacity: 0.45;
+transition: opacity 0.15s ease;
+}
+
+.fame-detail-rel-row.is-unacquainted:hover .fame-tier-badge,
+.fame-detail-rel-row.is-unacquainted:hover .fame-bar-container {
+opacity: 0.85;
 }
 
 .fame-detail-rel-left {
@@ -571,7 +586,7 @@ line-height: var(--fame-line-height);
 }
 
 .fame-detail-rel-name.clickable {
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 transition: color 0.1s ease;
 }
 
@@ -614,7 +629,7 @@ color: var(--fame-color-text-secondary);
 border-bottom: 1px solid var(--fame-color-border);
 user-select: none;
 line-height: var(--fame-line-height);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-description-header:hover {
@@ -671,7 +686,7 @@ letter-spacing: var(--fame-letter-spacing-caps);
 color: var(--fame-color-gold);
 user-select: none;
 line-height: var(--fame-line-height);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-detail-subsection-header:hover {
@@ -709,8 +724,63 @@ opacity: 0.5;
 transition: opacity var(--fame-transition-fast);
 }
 
+.fame-description-header .fame-desc-tabs + .fame-description-edit-btn {
+margin-left: var(--fame-space-xs);
+}
+
 .fame-description-header:hover .fame-description-edit-btn {
 opacity: 1;
+}
+
+.fame-desc-tabs {
+display: inline-flex;
+align-items: center;
+gap: 2px;
+margin-left: auto;
+}
+
+.fame-desc-tab {
+display: inline-flex;
+align-items: center;
+gap: var(--fame-space-xs);
+padding: 0.1rem var(--fame-space-sm);
+border: 1px solid var(--fame-color-border-soft);
+border-radius: var(--fame-radius-sm);
+background: var(--fame-color-surface);
+color: var(--fame-color-text-subtle);
+font-size: var(--fame-font-size-xs);
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: var(--fame-letter-spacing-caps);
+line-height: 1.4;
+cursor: var(--cursor-pointer, pointer);
+transition: color 0.1s ease, background 0.1s ease, border-color 0.1s ease;
+}
+
+.fame-desc-tab:hover {
+color: var(--fame-color-text-emphatic);
+background: var(--fame-color-surface-hover);
+border-color: var(--fame-color-border);
+}
+
+.fame-desc-tab.active {
+color: var(--fame-color-text-emphatic);
+background: var(--fame-color-surface-active);
+border-color: var(--fame-accent);
+}
+
+.fame-desc-tab i {
+width: 12px;
+text-align: center;
+font-size: 0.6rem;
+}
+
+.fame-desc-tab-dot {
+width: 5px;
+height: 5px;
+border-radius: 50%;
+background: var(--fame-color-warning);
+flex-shrink: 0;
 }
 
 /* subtle text placeholder under the description header */
@@ -794,7 +864,7 @@ color: var(--fame-color-text-emphatic);
 white-space: nowrap;
 overflow: hidden;
 text-overflow: ellipsis;
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 line-height: var(--fame-line-height);
 transition: color 0.1s ease;
 flex-shrink: 0;
@@ -867,7 +937,7 @@ gap: var(--fame-space-sm);
 padding: var(--fame-space-xs) var(--fame-space-sm);
 border-radius: var(--fame-radius-sm);
 margin-bottom: var(--fame-space-xs);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 transition: background 0.1s ease;
 background: var(--fame-color-surface);
 border: 1px solid var(--fame-color-border-soft);
@@ -952,7 +1022,7 @@ background: var(--fame-color-surface-hover);
 }
 
 .fame-context-owner:not(.is-empty) {
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-context-main {
@@ -961,7 +1031,7 @@ align-items: center;
 gap: var(--fame-space-sm);
 flex: 1;
 min-width: 0;
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 border-radius: var(--fame-radius-sm);
 }
 
@@ -1055,7 +1125,7 @@ border: none;
 border-radius: var(--fame-radius-sm);
 color: var(--fame-color-text-subtle);
 font-size: 0.65rem;
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 flex-shrink: 0;
 padding: 0;
 transition: background 0.1s ease, color 0.1s ease;
@@ -1100,7 +1170,7 @@ padding: var(--fame-space-xs) var(--fame-space-sm);
 border-radius: var(--fame-radius-sm);
 font-size: var(--fame-font-size-sm);
 color: var(--fame-color-text-emphatic);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 transition: background 0.1s ease, color 0.1s ease;
 }
 
@@ -1115,7 +1185,7 @@ background: var(--fame-color-surface-active);
 
 .fame-dropdown-item.disabled {
 opacity: 0.5;
-cursor: default;
+cursor: var(--cursor-default, default);
 pointer-events: none;
 }
 
@@ -1158,7 +1228,7 @@ display: flex;
 align-items: center;
 gap: var(--fame-space-xs);
 padding: var(--fame-space-xs) var(--fame-space-md);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 font-weight: 600;
 font-size: 0.7rem;
 text-transform: uppercase;
@@ -1180,7 +1250,7 @@ display: flex;
 align-items: center;
 gap: var(--fame-space-sm);
 padding: 0.125rem 0;
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 font-size: 0.75rem;
 }
 
@@ -1189,7 +1259,7 @@ width: 14px;
 height: 14px;
 accent-color: var(--fame-accent);
 flex-shrink: 0;
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-nav-pc-vis-img {
@@ -1249,7 +1319,7 @@ display: flex;
 align-items: center;
 gap: var(--fame-space-md);
 padding: var(--fame-space-xs) var(--fame-space-sm);
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 border-radius: var(--fame-radius-sm);
 font-size: 0.8rem;
 color: var(--fame-color-text-emphatic);
@@ -1311,7 +1381,7 @@ font-size: 0.55rem;
 }
 
 .fame-detail-source-badge.clickable {
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 transition: color 0.1s ease, border-color 0.1s ease;
 }
 
@@ -1446,7 +1516,7 @@ align-items: center;
 gap: var(--fame-space-xs);
 color: var(--fame-color-text-emphatic);
 font-weight: 500;
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 transition: color 0.1s ease;
 min-width: 0;
 max-width: 150px;
@@ -1490,7 +1560,7 @@ cursor: not-allowed;
 
 .fame-bar-container.auto-mode .fame-bar-adj {
 opacity: 1;
-cursor: pointer;
+cursor: var(--cursor-pointer, pointer);
 }
 
 .fame-bar-container.auto-mode .fame-bar-val,

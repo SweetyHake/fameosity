@@ -1,6 +1,6 @@
 <div class="fame-detail-header">
   <div class="fame-detail-header-top">
-    <img class="fame-detail-img {{#if @root.isGM}}editable{{/if}}" src="{{detail.image}}" {{#if @root.isGM}}data-action="changeImage" data-type="faction" data-id="{{detail.id}}"{{/if}}>
+    <img class="fame-detail-img {{#if @root.isGM}}editable{{/if}}" {{{thumbAttrs detail.image}}} data-full-src="{{detail.image}}" {{#if @root.isGM}}data-action="changeImage" data-type="faction" data-id="{{detail.id}}"{{/if}}>
     <div class="fame-detail-title-area">
       <div class="fame-detail-name-row">
         {{#if @root.isGM}}<input type="text" class="fame-detail-name-input" value="{{detail.name}}" data-id="{{detail.id}}" data-type="faction">
@@ -22,7 +22,7 @@
       {{#if detail.isPartyActive}}
         <div class="fame-member-status">
           <i class="fa-solid fa-star fame-member-status-icon"></i>
-          <span class="fame-member-status-text">{{localize (concat @root.moduleId '.context.activate-party')}}</span>
+          <span class="fame-member-status-text">{{localize (concat @root.moduleId '.ui.active-party')}}</span>
         </div>
       {{else if detail.hasActiveParty}}
         {{#unless @root.isGM}}
@@ -68,6 +68,7 @@
           canEdit=true
           isAuto=(eq detail.mode "auto")
           isHybrid=(eq detail.mode "hybrid")
+          disableAdj=(or (eq detail.mode "auto") (eq detail.mode "hybrid"))
         }}
         <button type="button" class="fame-icon-btn" data-action="removeRelation" data-rel-type="factionToFaction" data-entity-id="{{detail.id}}" data-target-id="{{@root.activePartyId}}" data-tooltip="{{localize (concat @root.moduleId '.tooltips.reset-relation')}}"><i class="fa-solid fa-rotate-left"></i></button>
       </div>
@@ -78,12 +79,20 @@
   <div class="fame-description-block" data-desc-key="faction:{{detail.id}}">
     {{#if @root.isGM}}
       {{#if detail.isEditingDescription}}
-        <prose-mirror class="fame-detail-description" data-id="{{detail.id}}" data-entity-type="factions" value="{{detail.descriptionRaw}}" placeholder="{{localize (concat @root.moduleId '.ui.description-placeholder')}}"></prose-mirror>
+        {{#if (eq detail.descTab 'gm')}}
+          <prose-mirror class="fame-detail-description" data-id="{{detail.id}}" data-entity-type="factions" data-desc-scope="gm" value="{{detail.gmNotesRaw}}" placeholder="{{localize (concat @root.moduleId '.ui.description-placeholder')}}"></prose-mirror>
+        {{else}}
+          <prose-mirror class="fame-detail-description" data-id="{{detail.id}}" data-entity-type="factions" data-desc-scope="public" value="{{detail.descriptionRaw}}" placeholder="{{localize (concat @root.moduleId '.ui.description-placeholder')}}"></prose-mirror>
+        {{/if}}
       {{else}}
         <div class="fame-description-header" data-action="toggleDescription" data-desc-key="faction:{{detail.id}}">
           <i class="fa-solid fa-chevron-right fame-section-chevron"></i>
           <i class="fa-solid fa-align-left fame-section-icon"></i>
           <span>{{localize (concat @root.moduleId '.ui.description')}}</span>
+          <div class="fame-desc-tabs">
+            <button type="button" class="fame-desc-tab {{#unless (eq detail.descTab 'gm')}}active{{/unless}}" data-action="selectDescriptionTab" data-entity-type="faction" data-entity-id="{{detail.id}}" data-tab="public">{{localize (concat @root.moduleId '.info.tab-public')}}</button>
+            <button type="button" class="fame-desc-tab {{#if (eq detail.descTab 'gm')}}active{{/if}}" data-action="selectDescriptionTab" data-entity-type="faction" data-entity-id="{{detail.id}}" data-tab="gm"><i class="fa-solid fa-eye-slash"></i> {{localize (concat @root.moduleId '.info.tab-gm')}}{{#if detail.hasGmNotes}}<span class="fame-desc-tab-dot"></span>{{/if}}</button>
+          </div>
           <button type="button"
             class="fame-icon-btn fame-description-edit-btn"
             data-action="toggleDescriptionEdit"
@@ -93,10 +102,18 @@
             <i class="fa-solid fa-pen"></i>
           </button>
         </div>
-        {{#if detail.descriptionRaw}}
-          <div class="fame-description-body">
-            <div class="fame-detail-description-display">{{{detail.description}}}</div>
-          </div>
+        {{#if (eq detail.descTab 'gm')}}
+          {{#if detail.gmNotesRaw}}
+            <div class="fame-description-body">
+              <div class="fame-detail-description-display">{{{detail.gmNotes}}}</div>
+            </div>
+          {{/if}}
+        {{else}}
+          {{#if detail.descriptionRaw}}
+            <div class="fame-description-body">
+              <div class="fame-detail-description-display">{{{detail.description}}}</div>
+            </div>
+          {{/if}}
         {{/if}}
       {{/if}}
     {{else}}
@@ -201,7 +218,7 @@
     <div class="fame-detail-section-body fame-member-drop-zone" data-faction-id="{{detail.id}}">
       {{#each detail.members}}
         <div class="fame-detail-member-row {{#if hidden}}is-hidden{{/if}} {{#if actorHidden}}is-hidden{{/if}}">
-          <img class="fame-detail-rel-img" src="{{img}}">
+          <img class="fame-detail-rel-img" {{{thumbAttrs img}}}>
           <span class="fame-detail-member-name" data-action="selectEntity" data-entity-type="actor" data-entity-id="{{id}}">{{name}}</span>
           <div class="fame-detail-member-center">
             {{#if sourceName}}<span class="fame-detail-source-badge clickable" data-action="selectEntity" data-entity-type="faction" data-entity-id="{{sourceFactionId}}">{{sourceName}}</span>{{/if}}

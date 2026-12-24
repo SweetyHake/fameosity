@@ -84,12 +84,12 @@
   width: 100%;
   height: 100%;
   opacity: 0;
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   z-index: 10;
 }
 
 .fame-bar-slider:active {
-  cursor: grabbing;
+  cursor: var(--cursor-grab-down, grabbing);
 }
 
 .fame-bar-slider:active ~ .fame-bar-thumb {
@@ -144,7 +144,7 @@
   justify-content: center;
   border: 1px solid var(--fame-color-border);
   border-radius: var(--fame-radius-sm);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   flex-shrink: 0;
   transition: all 0.1s ease;
 }
@@ -172,7 +172,9 @@
   opacity: 0.6;
 }
 
-.fame-bar-container.auto-mode .fame-bar-adj {
+.fame-bar-container.auto-mode .fame-bar-adj,
+.fame-bar-container.hybrid-mode .fame-bar-adj,
+.fame-bar-adj[disabled] {
   opacity: 0.4;
   cursor: not-allowed;
 }

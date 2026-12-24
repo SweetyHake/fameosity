@@ -1,6 +1,6 @@
 #fame-notification-container {
   position: fixed;
-  z-index: 10000;
+  z-index: 5000;
   pointer-events: none;
   display: flex;
   flex-direction: column;

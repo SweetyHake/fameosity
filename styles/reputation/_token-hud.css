@@ -1,0 +1,464 @@
+#token-hud {
+  overflow: visible;
+}
+
+/* ─── Base anchored HUD panel (attitude bar + quick party −/+ buttons) ────── */
+
+#token-hud .fame-token-hud {
+  position: absolute;
+  left: 50%;
+  min-width: 100%;
+  width: max-content;
+  box-sizing: border-box;
+  /* --fame-hud-shift is raised by JS so the panel clears elements injected
+     into the space between the token top edge and the panel (e.g. attribute bar 2) */
+  top: calc(-8px + var(--fame-hud-shift, 0px));
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px;
+  background: var(--control-bg-color);
+  border: 1px solid var(--control-border-color);
+  border-radius: 4px;
+  box-shadow: 0 0 10px var(--color-shadow-dark);
+  pointer-events: all;
+  text-align: left;
+  z-index: 30;
+  --control-size: 22px;
+}
+
+#token-hud .fame-token-hud.is-compact {
+  gap: 2px;
+  padding: 3px;
+  --control-size: 18px;
+}
+
+#token-hud .fame-token-hud button {
+  margin: 0;
+  box-shadow: none;
+  line-height: 1;
+}
+
+#token-hud .fame-token-hud button:focus,
+#token-hud .fame-token-hud button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ─── Expand / Collapse tab (centered right above the base panel) ─────────── */
+
+#token-hud .fame-token-hud .fame-hud-toggle {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 22px;
+  height: 12px;
+  min-height: 0;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--control-bg-color);
+  border: 1px solid var(--control-border-color);
+  border-radius: 4px 4px 2px 2px;
+  color: var(--control-icon-color);
+  font-size: 8.5px;
+  cursor: var(--cursor-pointer, pointer);
+  box-shadow: 0 0 6px var(--color-shadow-dark);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  z-index: 2;
+}
+
+#token-hud .fame-token-hud .fame-hud-toggle:hover {
+  background: var(--control-hover-bg-color);
+  border-color: var(--control-hover-border-color, var(--color-border-highlight));
+  color: var(--control-active-icon-color, #ffffff);
+}
+
+/* ─── Main attitude bar (click opens RelationsViewerApp) ──────────────────── */
+
+#token-hud .fame-token-hud .fame-token-hud-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--control-hover-bg-color);
+  border: 1px solid transparent;
+  overflow: hidden;
+  cursor: var(--cursor-pointer, pointer);
+  transition: border-color 0.15s ease, filter 0.15s ease;
+}
+
+#token-hud .fame-token-hud.is-compact .fame-token-hud-bar {
+  height: 7px;
+}
+
+#token-hud .fame-token-hud .fame-token-hud-bar:hover {
+  border-color: var(--control-hover-border-color, var(--color-border-highlight));
+  filter: brightness(1.15);
+}
+
+#token-hud .fame-token-hud .fame-token-hud-bar .zero {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  bottom: -1px;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+#token-hud .fame-token-hud .fame-token-hud-bar .fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+}
+
+/* ─── Quick party reputation −/+ row in base panel ────────────────────────── */
+
+#token-hud .fame-token-hud .fame-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  min-width: 0;
+}
+
+#token-hud .fame-token-hud .fame-hud-row .control-icon {
+  width: var(--control-size);
+  height: var(--control-size);
+  min-height: 0;
+  flex: 0 0 var(--control-size);
+  padding: 0;
+  font-size: var(--font-size-12, 12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#token-hud .fame-token-hud.is-compact .fame-hud-row .control-icon {
+  font-size: 10px;
+}
+
+#token-hud .fame-token-hud .fame-hud-row .control-icon[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#token-hud .fame-token-hud .fame-hud-row .control-icon.fame-hud-acquaint.active {
+  color: var(--fame-accent);
+  border-color: var(--fame-accent);
+}
+
+/* ─── Expanded Popover (Personal Relations, styled like RelationsViewerApp) ─ */
+
+#token-hud .fame-token-hud .fame-hud-popover {
+  position: absolute;
+  bottom: calc(100% + 17px);
+  left: calc(50% + var(--fame-popover-x, 0px));
+  transform: translateX(-50%);
+  width: 396px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 7px;
+  background: rgba(11, 10, 19, 0.96);
+  border: 1px solid #3d3835;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  pointer-events: all;
+  text-align: left;
+  z-index: 3;
+}
+
+/* Subsection header matching .fame-detail-subsection-header */
+#token-hud .fame-token-hud .fame-hud-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 2px 2px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #d0b8a3;
+  line-height: 1.2;
+  user-select: none;
+}
+
+#token-hud .fame-token-hud .fame-hud-pop-icon {
+  font-size: 8.5px;
+  color: #d0b8a3;
+  flex-shrink: 0;
+}
+
+#token-hud .fame-token-hud .fame-hud-pop-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#token-hud .fame-token-hud .fame-hud-pop-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 14px;
+  padding: 0 4px;
+  border-radius: 7px;
+  background: rgba(255, 128, 0, 0.16);
+  color: #d0b8a3;
+  font-size: 8.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Rows list matching .fame-detail-subsection-body + .fame-detail-rel-row */
+#token-hud .fame-token-hud .fame-hud-rel-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 188px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4540 #1a1a1a;
+}
+
+#token-hud .fame-token-hud .fame-hud-rel-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: #302831;
+  border: 1px solid #2a2724;
+  transition: background 0.1s ease, border-color 0.1s ease;
+  min-width: 0;
+}
+
+#token-hud .fame-token-hud .fame-hud-rel-row:hover {
+  background: #362e37;
+}
+
+#token-hud .fame-token-hud .fame-hud-rel-row.is-controlled {
+  border-color: rgba(255, 100, 0, 0.55);
+}
+
+#token-hud .fame-token-hud .fame-hud-rel-row.is-unacquainted .fame-hud-tier,
+#token-hud .fame-token-hud .fame-hud-rel-row.is-unacquainted .fame-hud-slider,
+#token-hud .fame-token-hud .fame-hud-rel-row.is-unacquainted .fame-hud-num {
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+#token-hud .fame-token-hud .fame-hud-rel-row.is-unacquainted:hover .fame-hud-tier,
+#token-hud .fame-token-hud .fame-hud-rel-row.is-unacquainted:hover .fame-hud-slider,
+#token-hud .fame-token-hud .fame-hud-rel-row.is-unacquainted:hover .fame-hud-num {
+  opacity: 0.85;
+}
+
+#token-hud .fame-token-hud .fame-hud-rel-img {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #3d3835;
+  flex-shrink: 0;
+  margin: 0;
+  display: block;
+}
+
+#token-hud .fame-token-hud .fame-hud-rel-name {
+  width: 72px;
+  min-width: 72px;
+  max-width: 72px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #d0b8a3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+  line-height: 1.25;
+}
+
+#token-hud .fame-token-hud .fame-hud-tier {
+  width: 58px;
+  min-width: 58px;
+  height: 15px;
+  box-sizing: border-box;
+  padding: 0 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0a13;
+  border: 1px solid;
+  border-radius: 3px;
+  font-size: 7px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Slider + min/max + [-][val][+] matching rep-bar.hbs (compact) */
+#token-hud .fame-token-hud .fame-hud-lim {
+  min-width: 17px;
+  font-size: 8.5px;
+  color: #9f8475;
+  text-align: right;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+#token-hud .fame-token-hud .fame-hud-lim.is-max {
+  min-width: 15px;
+  text-align: left;
+}
+
+#token-hud .fame-token-hud .fame-hud-slider {
+  flex: 1;
+  position: relative;
+  height: 16px;
+  min-width: 52px;
+  display: flex;
+  align-items: center;
+}
+
+#token-hud .fame-token-hud .fame-hud-slider-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: #0b0a13;
+  border: 1px solid #2a2724;
+}
+
+#token-hud .fame-token-hud .fame-hud-slider-zero {
+  position: absolute;
+  top: -2px;
+  width: 2px;
+  height: 9px;
+  background: #9f8475;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  opacity: 0.6;
+}
+
+#token-hud .fame-token-hud .fame-hud-slider-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+}
+
+#token-hud .fame-token-hud .fame-hud-slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid #0b0a13;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transition: transform 0.1s ease;
+}
+
+#token-hud .fame-token-hud .fame-hud-slider:hover .fame-hud-slider-thumb {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+#token-hud .fame-token-hud .fame-hud-slider input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: var(--cursor-pointer, pointer);
+  z-index: 2;
+}
+
+#token-hud .fame-token-hud .fame-hud-rel-ctrls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+#token-hud .fame-token-hud .fame-hud-step {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 3px;
+  border: 1px solid #3d3835;
+  background: rgba(11, 10, 19, 0.65);
+  color: #d0b8a3;
+  font-size: 8.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: var(--cursor-pointer, pointer);
+  flex-shrink: 0;
+  transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+}
+
+#token-hud .fame-token-hud .fame-hud-step:hover {
+  background: #302c2a;
+  border-color: #5a524d;
+  color: #ffffff;
+}
+
+#token-hud .fame-token-hud .fame-hud-step:active {
+  transform: scale(0.92);
+}
+
+#token-hud .fame-token-hud .fame-hud-step.fame-hud-acquaint-btn.active {
+  color: var(--fame-accent);
+  border-color: var(--fame-accent);
+  background: var(--fame-color-surface-active);
+}
+
+#token-hud .fame-token-hud .fame-hud-num {
+  width: 30px;
+  height: 17px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 2px;
+  border-radius: 3px;
+  border: 1px solid #3d3835;
+  background: #0b0a13;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  -moz-appearance: textfield;
+}
+
+#token-hud .fame-token-hud .fame-hud-num::-webkit-outer-spin-button,
+#token-hud .fame-token-hud .fame-hud-num::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#token-hud .fame-token-hud .fame-hud-num:focus {
+  border-color: var(--fame-accent);
+  outline: none;
+  box-shadow: none;
+}

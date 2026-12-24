@@ -2,87 +2,112 @@
   "fameosity": {
     "settings": {
       "reputationSettings": {
-        "name": "Configuración de Reputación",
+        "name": "Ajustes de reputación",
         "label": "Configurar",
-        "hint": "Configurar el sistema de reputación",
-        "title": "Configuración de Reputación"
+        "hint": "Niveles de relación y gestión de datos",
+        "title": "Ajustes de reputación"
       },
       "tab-general": "General",
       "tab-tiers": "Niveles",
       "tab-modes": "Modos",
       "tab-data": "Datos",
       "enabled": {
-        "name": "Habilitar sistema de reputación",
-        "hint": "Activar o desactivar el sistema de reputación"
+        "name": "Activar sistema de reputación",
+        "hint": "Activa todas las funciones del módulo"
       },
       "tokenHud": {
-        "name": "Panel en el Token HUD",
-        "hint": "Mostrar el panel de reputación dentro del Token HUD"
+        "name": "Panel en Token HUD",
+        "hint": "Mostrar barra de actitud sobre el token"
       },
       "displayMode": {
         "name": "Modo de visualización",
-        "hint": "Cómo se muestran los cambios de reputación a los jugadores",
+        "hint": "Si los jugadores ven los valores numéricos",
         "show": "Mostrar valores",
         "hide": "Ocultar valores"
       },
       "dynamicDispositionColors": {
-        "name": "Colores dinámicos de disposición",
-        "hint": "Sustituye los colores estándar del borde de los tokens (disposición, excepto Secret) por el color de la actitud del PNJ hacia el token seleccionado, o hacia el grupo activo si no hay selección"
+        "name": "Colores dinámicos de actitud",
+        "hint": "Colorea el borde del token según su actitud hacia la selección o el grupo activo (salvo Secret)"
+      },
+      "acquaintedNameplate": {
+        "name": "Mostrar nombre de conocidos al pasar el cursor",
+        "hint": "Muestra el nombre del token al pasar el cursor para los jugadores cuyo personaje o grupo conozca a este PNJ"
+      },
+      "customNameplate": {
+        "name": "Nombre personalizado en el token",
+        "hint": "Usa el nombre personalizado de Fameosity en la etiqueta del token sobre la escena"
+      },
+      "showstopperIntroAcquaint": {
+        "name": "Conocer al usar Showstopper Intro",
+        "hint": "Presenta automáticamente un PNJ al grupo activo al reproducir su presentación (Introduction) en Showstopper"
       },
       "reputationMin": {
-        "name": "Reputación Mínima"
+        "name": "Reputación mínima"
       },
       "reputationMax": {
-        "name": "Reputación Máxima"
+        "name": "Reputación máxima"
       },
       "defaultActorMode": {
-        "name": "Modo por defecto para Actores",
-        "hint": "Modo para nuevos actores rastreados"
+        "name": "Modo inicial de personajes",
+        "hint": "Para nuevos personajes en seguimiento"
       },
       "defaultFactionMode": {
-        "name": "Modo por defecto para Facciones",
-        "hint": "Modo para nuevas facciones"
+        "name": "Modo inicial de facciones",
+        "hint": "Para nuevas facciones"
       },
       "hybridBalance": {
-        "name": "Balance del Modo Híbrido",
-        "hint": "Distribución del peso entre la reputación base y el promedio calculado"
+        "name": "Balance del modo híbrido",
+        "hint": "Peso del cálculo automático frente a la base (%)"
+      },
+      "itemPilesDiscounts": {
+        "name": "Descuentos automáticos de Item Piles",
+        "hint": "Ajusta automáticamente los precios de comerciantes de Item Piles según la reputación"
+      },
+      "itemPilesMaxDiscount": {
+        "name": "Descuento máximo (%)",
+        "hint": "Descuento de precio con reputación máxima en comerciantes de Item Piles"
+      },
+      "itemPilesMaxMarkup": {
+        "name": "Recargo máximo (%)",
+        "hint": "Recargo de precio con reputación mínima en comerciantes de Item Piles"
       },
       "hybridBase": {
-        "name": "Peso Base"
+        "name": "Peso base"
       },
       "hybridAuto": {
-        "name": "Peso Relaciones"
+        "name": "Peso de relaciones"
       },
-      "dragActorHint": "Arrastra el actor aquí",
-      "dragActorHintFull": "Arrastra actores desde la barra lateral para añadirlos al seguimiento",
+      "dragActorHint": "Arrastra el personaje aquí",
+      "dragActorHintFull": "Arrastra personajes desde la barra lateral",
       "exportImport": {
         "name": "Exportar / Importar",
-        "hint": "Copia de seguridad o restauración de todos los datos del módulo, incluyendo ajustes, niveles, facciones, ubicaciones y relaciones"
+        "hint": "Copia de seguridad de datos y ajustes"
       },
       "export": "Exportar",
       "import": "Importar",
-      "importSettings": "Importar Ajustes",
-      "importTiers": "Importar Niveles de Relación",
-      "importData": "Importar Facciones, Ubicaciones y Relaciones",
-      "exportSuccess": "Datos exportados correctamente",
-      "exportError": "Error al exportar datos",
-      "importSuccess": "Datos importados correctamente",
-      "importError": "Error al importar datos",
-      "importInvalid": "Formato de archivo de importación no válido",
-      "dangerZone": "Zona de Peligro",
-      "resetAll": "Restablecer todos los datos",
-      "resetConfirmTitle": "Restablecer todos los datos",
-      "resetConfirmContent": "¿Estás seguro de que quieres restablecer TODOS los datos del módulo? Esto eliminará todas las facciones, ubicaciones, relaciones y ajustes. ¡Esta acción no se puede deshacer!",
-      "resetSuccess": "Todos los datos restablecidos"
+      "importSettings": "Importar ajustes",
+      "importTiers": "Importar niveles de relación",
+      "importData": "Importar facciones, ubicaciones y relaciones",
+      "exportSuccess": "Datos exportados",
+      "exportError": "Error al exportar",
+      "importSuccess": "Datos importados",
+      "importError": "Error al importar",
+      "importInvalid": "Formato de archivo no válido",
+      "dangerZone": "Zona de peligro",
+      "resetAll": "Restablecer datos",
+      "resetConfirmTitle": "Restablecer datos",
+      "resetConfirmContent": "¿Eliminar todas las facciones, ubicaciones, relaciones y restablecer ajustes? No se puede deshacer.",
+      "resetSuccess": "Todos los datos restablecidos",
+      "save": "Guardar"
     },
     "keybindings": {
       "increase": {
         "name": "Aumentar reputación",
-        "hint": "Aumentar la reputación del token seleccionado"
+        "hint": "+1 a la actitud del token seleccionado"
       },
       "decrease": {
         "name": "Disminuir reputación",
-        "hint": "Disminuir la reputación del token seleccionado"
+        "hint": "−1 a la actitud del token seleccionado"
       }
     },
     "tiers": {
@@ -102,7 +127,7 @@
     },
     "reputation": {
       "window-title": "Reputación",
-      "current-label": "Reputación Actual",
+      "current-label": "Reputación actual",
       "disabled": "Sistema de reputación desactivado"
     },
     "relations": {
@@ -110,213 +135,227 @@
       "tab-character": "Personaje",
       "tab-locations": "Ubicaciones",
       "tab-factions": "Facciones",
-      "tab-actors": "Actores",
-      "tab-character-hint": "Ver relaciones del personaje seleccionado",
-      "tab-locations-hint": "Gestionar ubicaciones y estado de búsqueda",
-      "tab-factions-hint": "Gestionar facciones y sus miembros",
-      "tab-actors-hint": "Gestionar NPCs rastreados",
+      "tab-actors": "Personajes",
+      "tab-character-hint": "Relaciones del personaje seleccionado",
+      "tab-locations-hint": "Ubicaciones y estado de búsqueda",
+      "tab-factions-hint": "Facciones y miembros",
+      "tab-actors-hint": "PNJs en seguimiento",
       "no-locations": "Sin ubicaciones",
       "no-factions": "Sin facciones",
-      "no-actors": "Sin actores rastreados",
+      "no-actors": "Sin personajes",
       "no-members": "Sin miembros",
       "no-players": "Sin personajes jugadores",
       "no-relations": "Sin relaciones",
-      "tiers": "Niveles de Relación",
-      "addTier": "Añadir Nivel",
-      "newTier": "Nuevo Nivel",
+      "tiers": "Niveles de relación",
+      "addTier": "Añadir nivel",
+      "newTier": "Nuevo nivel",
       "their-attitude": "Su actitud",
       "your-attitude": "Tu actitud",
-      "relations-to-actors": "Relaciones con otros personajes",
-      "to-players": "Actitud hacia los Jugadores",
-      "to-factions": "Actitud hacia Facciones",
-      "to-other-factions": "Actitud hacia Facciones",
-      "faction-attitude": "Actitud de la Facción",
-      "members-avg": "Miembros (Prom.)",
-      "faction-memberships": "Membresía en Facciones",
-      "no-faction-memberships": "No es miembro de ninguna facción",
-      "faction-member": "Miembro de la Facción"
+      "to-players": "Actitud hacia jugadores",
+      "relations-to-actors": "Actitud hacia personajes",
+      "to-factions": "Actitud hacia facciones",
+      "to-other-factions": "Actitud hacia facciones",
+      "faction-attitude": "Actitud de la facción",
+      "members-avg": "Miembros (prom.)",
+      "faction-memberships": "Facciones",
+      "no-faction-memberships": "Sin facciones",
+      "faction-member": "Miembro de facción"
     },
     "factions": {
-      "add": "Añadir Facción",
-      "add-hint": "Crear una nueva facción",
-      "new-faction": "Nueva Facción",
+      "add": "Añadir facción",
+      "add-hint": "Crear facción",
+      "new-faction": "Nueva facción",
       "bounties": "Recompensas"
     },
     "locations": {
-      "add": "Añadir Ubicación",
-      "add-hint": "Crear una nueva ubicación",
-      "new-location": "Nueva Ubicación",
-      "wanted": "Se Busca",
+      "add": "Añadir ubicación",
+      "add-hint": "Crear ubicación",
+      "new-location": "Nueva ubicación",
+      "wanted": "Se busca",
       "factions-here": "Facciones",
-      "actors-here": "Actores",
-      "controlled-by": "Controlado por",
-      "no-control": "No especificado"
+      "actors-here": "Personajes",
+      "controlled-by": "Bajo control de",
+      "no-control": "Nadie"
     },
     "ranks": {
       "title": "Rangos",
       "members": "Miembros",
-      "add": "Añadir Rango",
-      "new-rank": "Nuevo Rango",
+      "add": "Añadir rango",
+      "new-rank": "Nuevo rango",
       "auto": "Auto"
     },
     "wanted": {
-      "no-warrants": "Sin órdenes de arresto",
-      "no-bounties": "Sin recompensas establecidas",
+      "no-warrants": "Sin órdenes",
+      "no-bounties": "Sin recompensas",
       "unknown": "Desconocido",
       "announced": "¡Se busca a {name} en {location}! {level}",
-      "announce": "Anunciar estado de Búsqueda"
+      "announce": "Anunciar búsqueda"
     },
     "character": {
-      "wanted-summary": "Se Busca",
+      "wanted-summary": "Se busca",
       "subtab-locations": "Ubicaciones",
       "subtab-factions": "Facciones",
-      "subtab-actors": "Actores",
-      "subtab-locations-hint": "Ver ubicaciones y estado de búsqueda",
-      "subtab-factions-hint": "Ver relaciones con facciones",
-      "subtab-actors-hint": "Ver relaciones con NPCs"
+      "subtab-actors": "Personajes",
+      "subtab-locations-hint": "Ubicaciones y estado de búsqueda",
+      "subtab-factions-hint": "Relaciones con facciones",
+      "subtab-actors-hint": "Relaciones con PNJs"
     },
     "info": {
       "title": "Información",
       "tab-public": "Público",
       "tab-gm": "Solo GM",
-      "no-info": "Información no disponible"
+      "no-info": "Sin datos"
     },
     "picker": {
-      "search": "Buscar...",
-      "select-actor": "Seleccionar Actor",
-      "select-faction": "Seleccionar Facción",
-      "no-actors": "No hay actores disponibles",
-      "no-factions": "No hay facciones disponibles"
+      "search": "Buscar…",
+      "select-actor": "Seleccionar personaje",
+      "select-faction": "Seleccionar facción",
+      "no-actors": "Sin personajes disponibles",
+      "no-factions": "Sin facciones disponibles"
     },
     "confirm": {
-      "delete-title": "Confirmar Eliminación",
-      "delete-faction": "¿Estás seguro de que quieres eliminar esta facción?",
-      "delete-location": "¿Estás seguro de que quieres eliminar esta ubicación?",
-      "delete-actor": "¿Estás seguro de que quieres dejar de rastrear a este actor?",
-      "delete-member": "¿Estás seguro de que quieres eliminar a este miembro?",
-      "delete-rank": "¿Estás seguro de que quieres eliminar este rango?",
-      "delete-wanted": "¿Estás seguro de que quieres eliminar esta orden?",
-      "remove-from-location": "¿Estás seguro de que quieres eliminar esto de la ubicación?"
+      "delete-title": "Confirmar",
+      "delete-faction": "¿Eliminar esta facción?",
+      "delete-location": "¿Eliminar esta ubicación?",
+      "delete-actor": "¿Dejar de seguir a este personaje?",
+      "delete-member": "¿Quitar miembro de la facción?",
+      "delete-rank": "¿Eliminar este rango?",
+      "delete-wanted": "¿Eliminar esta orden?",
+      "remove-from-location": "¿Quitar de esta ubicación?"
     },
     "remember": {
       "warn-no-token": "Ningún token seleccionado",
-      "warn-no-party": "Ningún grupo activo seleccionado. Asigna un grupo en la configuración.",
+      "warn-no-party": "Sin grupo activo asignado",
       "relation-improved": "La relación de {source} con {target} ha mejorado",
-      "relation-worsened": "La relación de {source} con {target} ha empeorado"
+      "relation-worsened": "La relación de {source} con {target} ha empeorado",
+      "introduced": "{source} y {target} ahora se conocen"
     },
     "tooltips": {
-      "delete": "Eliminar permanentemente",
-      "hide": "Ocultar a los jugadores",
-      "show": "Mostrar a los jugadores",
-      "unnest": "Separar del elemento padre: pasará a ser de nivel superior",
-      "add-to-tracking": "Seguir la reputación de este personaje",
-      "toggle-hidden": "Mostrar/ocultar a los jugadores (lo oculto solo lo ve el GM)",
-      "add-relation": "Añadir una opinión personal",
-      "add-faction-relation": "Añadir la opinión del personaje sobre una facción",
-      "add-faction-to-faction-relation": "Añadir la actitud de una facción hacia otra",
-      "add-member": "Incluir al actor entre los miembros de esta facción",
-      "add-rank": "Añadir un nuevo rango a esta facción",
-      "delete-rank": "Eliminar este rango",
-      "remove-member": "Expulsar de la facción (no elimina al actor)",
-      "toggle-member-hidden": "Mostrar/ocultar esta membresía a los jugadores",
-      "remove-relation": "Eliminar este registro de relación",
-      "reset-ind-relation": "Quitar este registro de opinión personal",
-      "rank-multiplier": "Cuánto pesan los miembros de este rango en la reputación automática de la facción",
-      "reset-relation": "Desvincular del grupo activo (elimina este registro de reputación)",
-      "toggle-relation-hidden": "Mostrar/ocultar esta relación a los jugadores",
-      "increase-rep": "+1 a este valor (Ctrl: +5)",
-      "decrease-rep": "−1 a este valor (Ctrl: −5)",
-      "open-sheet": "Abrir la hoja del personaje",
+      "delete": "Eliminar",
+      "hide": "Ocultar a jugadores",
+      "show": "Mostrar a jugadores",
+      "unnest": "Separar del padre",
+      "add-to-tracking": "Añadir al seguimiento",
+      "toggle-hidden": "Mostrar / ocultar a jugadores",
+      "add-relation": "Añadir relación",
+      "add-faction-relation": "Añadir relación con facción",
+      "add-faction-to-faction-relation": "Añadir relación con facción",
+      "add-member": "Añadir miembro",
+      "add-rank": "Añadir rango",
+      "delete-rank": "Eliminar rango",
+      "remove-member": "Quitar de la facción",
+      "toggle-member-hidden": "Mostrar / ocultar membresía",
+      "remove-relation": "Eliminar relación",
+      "reset-ind-relation": "Restablecer relación",
+      "rank-multiplier": "Peso del rango en modo auto",
+      "reset-relation": "Restablecer reputación",
+      "toggle-relation-hidden": "Mostrar / ocultar relación",
+      "increase-rep": "+1 (Ctrl +5, Shift +10)",
+      "decrease-rep": "−1 (Ctrl −5, Shift −10)",
+      "open-sheet": "Abrir hoja",
       "edit-description": "Editar descripción",
-      "add-child-location": "Añadir una ubicación dentro de esta",
-      "add-child-faction": "Añadir una subfacción bajo esta facción",
-      "set-controller": "Elegir qué facción controla esta ubicación",
-      "clear-controller": "Quitar la facción controladora",
-      "add-faction-to-location": "Añadir una facción existente a esta ubicación",
-      "add-actor-to-location": "Situar un actor existente en esta ubicación",
-      "remove-from-location": "Sacar de esta ubicación sin eliminar el registro",
-      "toggle-location-item-hidden": "Mostrar/ocultar esta entrada de la ubicación a los jugadores",
-      "create-location": "Crear una nueva ubicación",
-      "create-faction": "Crear una nueva facción",
-      "create-actor": "Crear un actor nuevo",
-      "mode-picker": "Modo de cálculo: cómo se actualiza este valor de reputación",
-      "mode-manual": "Manual: el valor se fija con el deslizador o los botones +/− y nunca cambia solo.",
-      "mode-auto": "Auto: solo lectura. Los actores muestran el promedio de sus opiniones personales sobre los miembros del grupo (los botones +/− las desplazan todas a la vez); las facciones promedian la reputación de sus miembros ponderada por rango.",
-      "mode-hybrid": "Híbrido: solo lectura. El valor manual queda como base y se desplaza a la mitad hacia la actitud automática (máximo ±25% de la escala).",
-      "hud-rep-dec": "Actitud hacia {party}: −1 (Ctrl: −5)",
-      "hud-rep-inc": "Actitud hacia {party}: +1 (Ctrl: +5)",
-      "hud-open-relations": "Abrir la vista de relaciones",
-      "hud-personal-dec": "Opinión personal de {name}: −1 (Ctrl: −5)",
-      "hud-personal-inc": "Opinión personal de {name}: +1 (Ctrl: +5)",
-      "hud-personal-target": "Opinión personal de {name}"
+      "add-child-location": "Añadir sububicación",
+      "add-child-faction": "Añadir subfacción",
+      "set-controller": "Asignar facción",
+      "clear-controller": "Quitar control",
+      "add-faction-to-location": "Añadir facción",
+      "add-actor-to-location": "Añadir personaje",
+      "remove-from-location": "Quitar de la ubicación",
+      "toggle-location-item-hidden": "Mostrar / ocultar a jugadores",
+      "create-location": "Crear ubicación",
+      "create-faction": "Crear facción",
+      "create-actor": "Añadir personajes",
+      "mode-picker": "Modo de cálculo",
+      "mode-manual": "Ajuste manual",
+      "mode-auto": "Promedio de miembros del grupo o facción",
+      "mode-hybrid": "Base ajustada hacia el promedio automático",
+      "hud-rep-dec": "−1 (Ctrl −5, Shift −10)",
+      "hud-rep-inc": "+1 (Ctrl +5, Shift +10)",
+      "hud-open-relations": "Abrir relaciones",
+      "hud-personal-dec": "−1 (Ctrl −5, Shift −10)",
+      "hud-personal-inc": "+1 (Ctrl +5, Shift +10)",
+      "hud-acquaint-add": "Presentar al grupo",
+      "hud-acquaint-remove": "Quitar conocimiento con el grupo",
+      "acquainted": "Conocido por el grupo",
+      "introduce-party": "Presentar al grupo",
+      "unintroduce-party": "Quitar conocimiento con el grupo",
+      "introduce-actor": "Marcar como conocidos",
+      "unintroduce-actor": "Quitar conocimiento",
+      "source-personal": "{name}: {value} ({tier})",
+      "source-party": "{party}: {value} ({tier})",
+      "source-party-mode": "{party}: {value} ({tier} · {mode})",
+      "source-faction": "{faction}: {value} ({tier})",
+      "merchant-price-modifier": "Compra {buy} · Venta {sell}"
     },
     "errors": {
-      "saveFailed": "Fallo al guardar los datos de reputación",
-      "cannotNest": "No se puede anidar este tipo de entidad en el objetivo"
+      "saveFailed": "Error al guardar la reputación",
+      "cannotNest": "No se puede anidar en este tipo"
     },
     "context": {
       "select": "Seleccionar",
-      "open-sheet": "Abrir Hoja",
-      "duplicate": "Crear copia",
+      "open-sheet": "Abrir hoja",
+      "duplicate": "Duplicar",
       "copy-suffix": "Copia",
-      "activate-party": "Establecer como Grupo Activo",
-      "hide-all": "Ocultar Todo",
-      "show-all": "Mostrar Todo",
-      "hide-all-nested": "Ocultar Todos los Anidados",
-      "show-all-nested": "Mostrar Todos los Anidados",
-      "add-to-relations": "Añadir a relaciones del grupo",
-      "add-child-location": "Añadir ubicación hija",
-      "add-child-faction": "Añadir facción hija"
+      "activate-party": "Hacer grupo activo",
+      "hide-all": "Ocultar todo",
+      "show-all": "Mostrar todo",
+      "hide-all-nested": "Ocultar anidados",
+      "show-all-nested": "Mostrar anidados",
+      "add-to-relations": "Presentar al grupo",
+      "remove-from-relations": "Quitar conocimiento con el grupo",
+      "add-child-location": "Añadir sububicación",
+      "add-child-faction": "Añadir subfacción",
+      "set-parent": "Asignar padre"
     },
     "party": {
-      "default-name": "Grupo de Aventureros"
+      "default-name": "Grupo de aventureros"
     },
     "ui": {
       "type": "Tipo",
-      "description-placeholder": "Introduzca descripción... @UUID y @Embed compatibles",
-      "player-characters": "Personajes Jugadores",
-      "active-characters": "Miembros del Grupo",
+      "description-placeholder": "Descripción…",
+      "player-characters": "Personajes jugadores",
+      "active-characters": "Miembros del grupo",
       "npcs": "Personajes",
-      "select-entity-hint": "Selecciona un elemento del navegador",
-      "relations-to-players": "Relaciones con Personajes Jugadores",
-      "relations-to-characters": "Relaciones con otros personajes",
-      "no-active-party-gm": "No hay grupo activo asignado. Crea un grupo y establécelo como activo.",
-      "no-active-party-player": "No eres parte de un grupo activo.",
-      "personal-reputation": "Reputación Personal",
-      "active-party": "Grupo Activo",
-      "custom-type-name-placeholder": "Nombre de tipo personalizado...",
-      "current-active-party": "Grupo Activo",
+      "select-entity-hint": "Selecciona una entrada a la izquierda",
+      "relations-to-players": "Actitud hacia jugadores",
+      "relations-to-characters": "Actitud hacia personajes",
+      "no-active-party-gm": "Sin grupo activo asignado",
+      "no-active-party-player": "No formas parte del grupo activo",
+      "personal-reputation": "Reputación personal",
+      "active-party": "Grupo activo",
+      "custom-type-name-placeholder": "Tipo personalizado…",
+      "current-active-party": "Grupo activo",
       "description": "Descripción",
       "edit-description": "Editar descripción",
       "no-description": "Sin descripción",
-      "context-character": "Personaje Activo",
-      "context-party": "Grupo Activo",
+      "context-character": "Personaje activo",
+      "context-party": "Grupo activo",
       "pick-character": "Cambiar personaje",
-      "pick-party": "Establecer Grupo Activo",
+      "pick-party": "Cambiar grupo",
       "no-character": "Ninguno",
       "no-party": "Sin asignar",
-      "create-group": "Crear Grupo"
+      "create-group": "Crear grupo"
     },
     "creator": {
-      "title-location": "Crear Ubicación",
-      "title-faction": "Crear Facción",
-      "title-actor": "Añadir Actores",
-      "select-location-type": "Seleccionar tipo de ubicación",
-      "select-faction-type": "Seleccionar tipo de facción",
+      "title-location": "Crear ubicación",
+      "title-faction": "Crear facción",
+      "title-actor": "Añadir personajes",
+      "select-location-type": "Tipo de ubicación",
+      "select-faction-type": "Tipo de facción",
       "name-label": "Nombre",
-      "location-name-placeholder": "Nombre de la ubicación...",
-      "faction-name-placeholder": "Nombre de la facción...",
+      "location-name-placeholder": "Nombre de la ubicación…",
+      "faction-name-placeholder": "Nombre de la facción…",
       "create-btn": "Crear",
-      "actors-label": "Actores",
-      "drop-actors-hint": "Arrastra actores aquí o usa los botones de abajo",
-      "add-player-characters": "Añadir PJs",
-      "add-important-npcs": "Añadir NPCs Importantes",
-      "add-all-btn": "Añadir Todos",
+      "actors-label": "Personajes",
+      "drop-actors-hint": "Arrastra personajes aquí",
+      "add-player-characters": "Personajes jugadores",
+      "add-important-npcs": "PNJs importantes",
+      "add-all-btn": "Añadir",
       "location-types": {
         "continent": "Continente",
         "country": "País",
         "settlement": "Asentamiento",
-        "poi": "Punto de Interés"
+        "poi": "Punto de interés"
       },
       "faction-types": {
         "organization": "Organización",
@@ -328,7 +367,7 @@
         "continent": "Continente",
         "country": "País",
         "settlement": "Asentamiento",
-        "poi": "Punto de Interés"
+        "poi": "Punto de interés"
       },
       "faction": {
         "organization": "Organización",

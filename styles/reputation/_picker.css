@@ -55,7 +55,7 @@
   padding: var(--fame-space-md);
   border: 1px solid var(--fame-color-border);
   border-radius: var(--fame-radius-md);
-  cursor: pointer;
+  cursor: var(--cursor-pointer, pointer);
   transition: border-color var(--fame-transition-fast), background var(--fame-transition-fast);
   background: var(--fame-color-surface);
 }

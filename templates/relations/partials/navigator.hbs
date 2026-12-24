@@ -2,7 +2,7 @@
   <div class="fame-nav-context">
     <div class="fame-context-slot fame-context-owner {{#unless ownerActor}}is-empty{{/unless}}" data-action="goToOwner">
       {{#if ownerActor}}
-        <img class="fame-owner-img" src="{{ownerActor.img}}" alt="{{ownerActor.name}}">
+        <img class="fame-owner-img" {{{thumbAttrs ownerActor.img}}} alt="{{ownerActor.name}}">
         <div class="fame-context-texts">
           <span class="fame-context-label">{{localize (concat moduleId '.ui.context-character')}}</span>
           <span class="fame-context-name">{{ownerActor.name}}</span>
@@ -71,7 +71,7 @@
         <div class="fame-nav-item {{#if (and (eq @root.selectedType 'location') (eq @root.selectedId id))}}selected{{/if}} {{#if hidden}}is-hidden{{/if}}" style="{{indentStyle level}}" data-action="selectEntity" data-entity-type="location" data-entity-id="{{id}}">
           {{#if hasChildren}}<span class="fame-nav-tree-toggle" data-action="toggleTreeExpand" data-id="{{id}}" data-type="location"><i class="fa-solid fa-{{#if childrenVisible}}minus{{else}}plus{{/if}}-square"></i></span>
           {{else}}<span class="fame-nav-item-indent"></span>{{/if}}
-          <img class="fame-nav-item-img" src="{{image}}">
+          <img class="fame-nav-item-img" {{{thumbAttrs image 'icons/svg/village.svg'}}}>
           <span class="fame-nav-item-name">{{name}}</span>
           <div class="fame-nav-item-badges">
             {{#if hidden}}<i class="fa-solid fa-eye-slash fame-nav-badge hidden"></i>{{/if}}
@@ -93,7 +93,7 @@
         <div class="fame-nav-item {{#if (and (eq @root.selectedType 'faction') (eq @root.selectedId id))}}selected{{/if}} {{#if hidden}}is-hidden{{/if}}" style="{{indentStyle level}}" data-action="selectEntity" data-entity-type="faction" data-entity-id="{{id}}">
           {{#if hasChildren}}<span class="fame-nav-tree-toggle" data-action="toggleTreeExpand" data-id="{{id}}" data-type="faction"><i class="fa-solid fa-{{#if childrenVisible}}minus{{else}}plus{{/if}}-square"></i></span>
           {{else}}<span class="fame-nav-item-indent"></span>{{/if}}
-          <img class="fame-nav-item-img" src="{{image}}">
+          <img class="fame-nav-item-img" {{{thumbAttrs image}}}>
           <span class="fame-nav-item-name">{{name}}</span>
           <div class="fame-nav-item-badges">
             {{#if isPartyActive}}<i class="fa-solid fa-star fame-nav-item-star"></i>
@@ -116,7 +116,7 @@
         {{#each playerActors}}
         <div class="fame-nav-item {{#if (and (eq @root.selectedType 'actor') (eq @root.selectedId id))}}selected{{/if}} {{#if hidden}}is-hidden{{/if}}" data-action="selectEntity" data-entity-type="actor" data-entity-id="{{id}}">
           <span class="fame-nav-item-indent"></span>
-          <img class="fame-nav-item-img" src="{{img}}">
+          <img class="fame-nav-item-img" {{{thumbAttrs img}}}>
           <span class="fame-nav-item-name">{{name}}</span>
           <div class="fame-nav-item-badges">
             <span class="fame-nav-item-tier" style="background:{{#if partyTier}}{{partyTier.color}}{{else}}{{tier.color}}{{/if}}"></span>
@@ -140,9 +140,10 @@
         {{#each npcActors}}
         <div class="fame-nav-item {{#if (and (eq @root.selectedType 'actor') (eq @root.selectedId id))}}selected{{/if}} {{#if hidden}}is-hidden{{/if}}" data-action="selectEntity" data-entity-type="actor" data-entity-id="{{id}}">
           <span class="fame-nav-item-indent"></span>
-          <img class="fame-nav-item-img" src="{{img}}">
+          <img class="fame-nav-item-img" {{{thumbAttrs img}}}>
           <span class="fame-nav-item-name">{{name}}</span>
           <div class="fame-nav-item-badges">
+            {{#if acquaintedWithParty}}<i class="fa-solid fa-handshake fame-nav-badge acquainted" data-tooltip="{{localize (concat @root.moduleId '.tooltips.acquainted')}}"></i>{{/if}}
             <span class="fame-nav-item-tier" style="background:{{#if partyTier}}{{partyTier.color}}{{else}}{{tier.color}}{{/if}}"></span>
             {{#if hidden}}<i class="fa-solid fa-eye-slash fame-nav-badge hidden"></i>{{/if}}
           </div>
